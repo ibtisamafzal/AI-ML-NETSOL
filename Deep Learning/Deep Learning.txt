@@ -43,7 +43,14 @@ Types of Neural Networks:
 	- Decoder (Taking compressed form from the latent and reconstruct it)
 
 
+
 6. Transformer Networks
+- Process whole sentence at once instead of word by word.
+- Used mostly for NLP and Computer Vision
+- Relationship within Data
+- Self-Attention -> Allow transformers to determine words in a sentence (Query, Key, Value).
+- Parallel Processing
+- Captures contextual relationships
 
 
 
