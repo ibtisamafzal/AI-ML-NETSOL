@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procedural Ontology &amp; MCP Auth — Interactive Mentor &amp; PoC</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">PO×MCP</div>
+      <div>
+        <h1>Procedural Ontology &amp; Next-Gen MCP Auth</h1>
+        <p class="subtitle">Interactive Mentor Deck • Flow &amp; Sequence Diagrams • Live OAuth 2.1, WAG &amp; Context Sharing PoC</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="deck">1. Presentation &amp; Diagrams</button>
+      <button class="tab" data-tab="ontology">2. Procedural Ontology</button>
+      <button class="tab" data-tab="authlab">3. Live MCP Auth PoC</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: PRESENTATION & DIAGRAMS -->
+    <section id="tab-deck" class="panel active">
+      <div class="card slide-card">
+        <div class="slide-header">
+          <span id="slideCounter" class="pill">Slide 1 / 10</span>
+          <div class="slide-controls">
+            <button id="prevSlide" class="btn secondary">← Previous</button>
+            <button id="nextSlide" class="btn primary">Next →</button>
+          </div>
+        </div>
+        <div id="slideStage" class="slide-stage"></div>
+        <div id="speakerNotes" class="speaker-notes"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Flow Diagram: Auth Decision &amp; Context Governance</h2>
+          <p class="muted">How MCP chooses between <code>stdio</code>, OAuth 2.1 + PKCE, Claude WAG, and Enterprise XAA, plus Microsoft Agent 365 context filtering.</p>
+          <div class="diagram-box" id="flowDiagramBox"></div>
+        </div>
+        <div class="card">
+          <h2>Sequence Diagram: End-to-End Handshake</h2>
+          <p class="muted">Live interaction across Host, Procedural Ontology, Claude Agent (WAG), Authorization Server, and Remote MCP Server.</p>
+          <div class="diagram-box" id="sequenceDiagramBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROCEDURAL ONTOLOGY EXPLORER -->
+    <section id="tab-ontology" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Procedural Ontology Graph</h2>
+          <p class="muted">Unlike Vector RAG (probabilistic text chunks), a Procedural Ontology encodes strict <strong>Steps</strong>, <strong>AuthGates</strong>, <strong>MCPTools</strong>, <strong>Fallbacks</strong>, and <strong>ContextArtifacts</strong>.</p>
+          <div id="ontologyGraphView" class="ontology-list"></div>
+        </div>
+        <div class="card">
+          <h2>Run Ontology Engine (Live)</h2>
+          <p class="muted">Test how the ontology enforces AuthGates before tool calls and recovers deterministically via <code>onFailure</code> edges.</p>
+          <div class="controls-col">
+            <label class="checkbox-row">
+              <input type="checkbox" id="optMissingAuth" checked />
+              <span>Simulate <code>401 Unauthorized</code> on Step 2 (triggers <code>onFailure</code> fallback recovery)</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="optHumanApprove" checked />
+              <span>Human-in-the-Loop Elicitation approved for Step 3 write tool (<code>restart_worker</code>)</span>
+            </label>
+            <button id="btnRunOntology" class="btn primary">▶ Execute Procedural Ontology</button>
+          </div>
+          <h3>Execution Audit Trace</h3>
+          <div id="ontologyTrace" class="trace-box">Click "Execute Procedural Ontology" to run the graph engine against real local MCP &amp; WAG endpoints.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE MCP AUTH LAB -->
+    <section id="tab-authlab" class="panel">
+      <div class="grid-2">
+        <!-- Experiment A: API Key vs OAuth 2.1 + PKCE + RFC 8707 -->
+        <div class="card">
+          <h2>A. API Keys → OAuth 2.1 + PKCE + Per-API Audience (RFC 8707)</h2>
+          <p class="muted">Compare static API keys against discovery-driven OAuth 2.1 with audience-locked tokens.</p>
+          <div class="btn-group">
+            <button id="btnCallNoAuth" class="btn secondary">1. Call MCP (No Token → 401)</button>
+            <button id="btnCallLegacyKey" class="btn warn">2. Legacy Static API Key</button>
+            <button id="btnRunOAuthBilling" class="btn primary">3. OAuth 2.1 + PKCE (Billing API)</button>
+            <button id="btnReplayOnIncidents" class="btn danger" disabled>4. Replay Billing Token on Incidents API</button>
+          </div>
+          <pre id="expAOutput" class="code-out">Run steps 1–4 to inspect real HTTP responses, RFC 9728 headers, and JWT claims.</pre>
+        </div>
+
+        <!-- Experiment B: Claude WAG -->
+        <div class="card">
+          <h2>B. Anthropic Claude Agent Release: WAG (Workload Auth Grant)</h2>
+          <p class="muted">Each agent instance receives a short-lived signed JWT grant (RFC 7523) — no shared API keys, and single-agent revocation leaves siblings running.</p>
+          <div class="btn-group">
+            <button id="btnWagRun42" class="btn primary">Run Agent triage-42 (WAG → MCP)</button>
+            <button id="btnWagRun43" class="btn secondary">Run Sibling triage-43 (WAG → MCP)</button>
+            <button id="btnRevoke42" class="btn danger">Revoke triage-42 Only</button>
+            <button id="btnRestore42" class="btn secondary">Restore triage-42</button>
+          </div>
+          <pre id="expBOutput" class="code-out">Mint &amp; exchange a Claude WAG grant, then revoke triage-42 to see surgical isolation.</pre>
+        </div>
+      </div>
+
+      <!-- Experiment C: Microsoft Interoperable Context + Agent 365 -->
+      <div class="card">
+        <h2>C. Microsoft Context Sharing Release (Interoperable Context + Agent 365 DLP)</h2>
+        <p class="muted">Export portable <code>AGENTS.md</code>, skills, and MCP manifests from Copilot Studio to Claude while keeping private chat history isolated and redacting secrets/PII.</p>
+        <div class="grid-2">
+          <div>
+            <label for="rawNotesInput"><strong>Raw Operator Notes (includes simulated secrets &amp; PII):</strong></label>
+            <textarea id="rawNotesInput" rows="4">Operator note: called with sk-live-998877665544, customer SSN 123-45-6789 reported timeout, escalate to alice@private-internal.local.</textarea>
+            <div class="controls-row">
+              <label class="checkbox-row">
+                <input type="checkbox" id="optDlpFilter" checked />
+                <span>Enable Microsoft Agent 365 / Purview DLP Filter</span>
+              </label>
+              <button id="btnShareContext" class="btn primary">Export Portable Context Bundle</button>
+            </div>
+          </div>
+          <div>
+            <pre id="expCOutput" class="code-out">Click "Export Portable Context Bundle" to inspect portable vs. withheld private context.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

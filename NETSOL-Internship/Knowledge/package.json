@@ -1,0 +1,14 @@
+{
+  "name": "enterprise-knowledge-platform-demo",
+  "version": "1.0.0",
+  "description": "Interactive demonstration of an Enterprise Knowledge Platform integrating Structured/Unstructured Data, 14-Stage Ingestion Pipeline, 6 Knowledge Layers (Ontology, KG, Vector, LLM Wiki, Context, Trust), MCP Servers, AI Agents, and Cost Optimization.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node tests/platform.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}

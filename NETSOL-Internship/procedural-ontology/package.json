@@ -1,0 +1,11 @@
+{
+  "name": "procedural-ontology-mcp-auth-poc",
+  "version": "1.0.0",
+  "description": "Interactive mentor demo & PoC for Procedural Ontology, MCP OAuth 2.1, Microsoft Interoperable Context Sharing, and Anthropic Claude WAG",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/cli-demo.js",
+    "test": "node --test tests/poc.test.js"
+  }
+}

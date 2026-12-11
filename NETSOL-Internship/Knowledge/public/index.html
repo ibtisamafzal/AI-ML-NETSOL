@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KnowledgeOS — Interactive Enterprise AI Knowledge Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">K</div>
+      <div>
+        <h1>KnowledgeOS <span class="tag">Interactive Learning Demo</span></h1>
+        <p class="subtitle">One shared company brain that connects files, databases, graphs, and AI agents safely</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="persona-box">
+        <label for="personaSelect">Who are you logged in as? (Changes what you can see)</label>
+        <select id="personaSelect"></select>
+        <div id="personaSummary" class="persona-summary"></div>
+      </div>
+      <button id="resetBtn" class="btn btn-ghost" title="Restore the initial sample files and logs">Reset Demo Data</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="overview">1. Company Files &amp; Roadmap</button>
+    <button class="tab" data-tab="agent">2. Ask AI &amp; Compare Costs</button>
+    <button class="tab" data-tab="pipeline">3. Add Data (14-Step Pipeline)</button>
+    <button class="tab" data-tab="layers">4. How Knowledge Is Connected</button>
+    <button class="tab" data-tab="mcp">5. AI Tool Calls (MCP) &amp; Logs</button>
+    <button class="tab" data-tab="mentor">6. How It Works (Simple Guide)</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW & SOURCES -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="tab-guide">
+        <div class="tab-guide-title">What this tab shows: All company knowledge in one place + who is allowed to see what</div>
+        <p>Instead of building 4 separate chatbots for HR, Finance, IT, and Operations, one shared platform holds all documents and tables—and automatically hides restricted items based on who is logged in.</p>
+        <div class="tab-guide-try"><strong>Try this:</strong> Switch the user dropdown at the top-right between <em>Alex Rivera (Employee)</em> and <em>Maya Lin (HR Manager)</em>. Watch the green <strong>ALLOWED</strong> and red <strong>LOCKED</strong> badges below change immediately.</div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>How a Product Manager Builds This in 3 Phases</h2>
+            <p class="muted">You do not build every complex graph on Day 1. Click each phase to see what ships first and why.</p>
+          </div>
+          <div class="pill-group" id="phaseButtons">
+            <button class="pill active" data-phase="mvp">Phase 1: MVP (Safe Search First)</button>
+            <button class="pill" data-phase="v2">Phase 2: Graphs &amp; Wiki Summaries</button>
+            <button class="pill" data-phase="v3">Phase 3: Smart Context, Trust &amp; Cost Savings</button>
+          </div>
+        </div>
+        <div id="phaseDetail" class="phase-detail"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Company Knowledge Inventory (HR, Finance, IT &amp; Operations)</h2>
+            <p class="muted">Includes regular documents (PDF/Markdown), structured logs (JSON), and database records. Access is checked <strong>before</strong> any AI reads the file.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>File / Source Name</th>
+                <th>Type &amp; Format</th>
+                <th>Department</th>
+                <th>Privacy Level</th>
+                <th>How It Connects</th>
+                <th>Owner</th>
+                <th>Can Current User See It?</th>
+              </tr>
+            </thead>
+            <tbody id="sourcesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AI AGENT PLAYGROUND & COST LAB -->
+    <section id="tab-agent" class="tab-panel">
+      <div class="tab-guide">
+        <div class="tab-guide-title">What this tab shows: Ask an AI question, watch security block leaks, and compare token costs</div>
+        <p>When you ask a question, the system picks the right department AI helper, checks your permissions <strong>first</strong>, chooses the cheapest smart path (Cached Answer, Wiki Summary, Database, or Graph), and compares the cost against a basic "read everything" AI setup.</p>
+        <div class="tab-guide-try"><strong>Try this:</strong> As <em>Alex Rivera (Employee)</em>, click <strong>HR Restricted: Salary Band</strong> to see it blocked. Then switch to <em>Maya Lin (HR Manager)</em> and click it twice: first run answers with citations; second run hits the <strong>$0 Answer Cache</strong>!</div>
+      </div>
+
+      <div class="grid-2-asym">
+        <div class="card">
+          <h2>Ask a Question Across Company Departments</h2>
+          <p class="muted">Click any sample question below or type your own.</p>
+
+          <div class="preset-row">
+            <button class="chip chip-hr" data-query="What is the L5-ENG salary band and executive compensation rule?">HR Restricted: Salary Band (Test Security)</button>
+            <button class="chip chip-hr" data-query="How many PTO days and parental leave do employees get?">HR General: PTO &amp; Leave (Uses Wiki)</button>
+            <button class="chip chip-fin" data-query="What are the procurement approval thresholds and Q4 Acme Cloud budget?">Finance: Spending Rules + SQL Budget</button>
+            <button class="chip chip-fin" data-query="Tell me about the Project Helios M&amp;A budget forecast.">Finance Restricted: M&amp;A Plan</button>
+            <button class="chip chip-it" data-query="How do I troubleshoot Okta SSO and VPN Gateway 403 errors?">IT Support: VPN / Login Fix</button>
+            <button class="chip chip-ops" data-query="Which vendor has an open incident impacting our cloud renewal SLA?">Ops Multi-Step: Vendor + Outage Graph</button>
+          </div>
+
+          <form id="queryForm" class="query-form">
+            <input id="queryInput" type="text" placeholder="Type any company question (e.g., How many PTO days do we get?)..." required />
+            <label class="checkbox-inline" title="If checked, similar questions asked by the same role reuse a saved answer at $0 cost">
+              <input type="checkbox" id="useCacheToggle" checked />
+              Reuse Saved Answers (Semantic Cache)
+            </label>
+            <button type="submit" class="btn btn-primary">Ask AI</button>
+          </form>
+
+          <div id="agentResultArea" class="agent-result-area">
+            <div class="empty-state">Click one of the colored question buttons above to see the AI answer, proof sources, and permission checks.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Cost Comparison: Basic AI vs. Smart Platform</h2>
+          <p class="muted">See how filtering, wiki summaries, and answer caching reduce tokens and dollar cost per question.</p>
+          <div id="costComparisonArea">
+            <div class="empty-state">Ask a question on the left to compare cost, speed, and token usage.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 14-STAGE INGESTION PIPELINE LAB -->
+    <section id="tab-pipeline" class="tab-panel">
+      <div class="tab-guide">
+        <div class="tab-guide-title">What this tab shows: How new files &amp; data are cleaned, tagged, and turned into searchable knowledge</div>
+        <p>Raw files (PDFs, notes, JSON logs, CSV spreadsheets) cannot go straight into an AI. They pass through a <strong>14-step assembly line</strong> that cleans text, skips duplicates, attaches privacy tags, extracts people/systems, and saves provenance proof.</p>
+        <div class="tab-guide-try"><strong>Try this:</strong> Switch to <em>Maya Lin</em> or <em>Devon Brooks (Super Admin)</em> (regular employees cannot upload company policies), click <strong>Process Through 14 Steps</strong>, then click it a <strong>second time</strong> to watch Step 5 skip duplicate work!</div>
+      </div>
+
+      <div class="grid-2-asym">
+        <div class="card">
+          <h2>Add a New Knowledge Source</h2>
+          <p class="muted">Choose a sample format (Markdown text, JSON event log, or CSV spreadsheet) or write your own.</p>
+
+          <div class="preset-row">
+            <button type="button" class="chip" data-ingest-preset="ops_sop">Sample 1: Operations Recovery Guide (Text)</button>
+            <button type="button" class="chip" data-ingest-preset="it_json">Sample 2: IT Outage Log (JSON)</button>
+            <button type="button" class="chip" data-ingest-preset="fin_csv">Sample 3: Software Spend Table (CSV)</button>
+          </div>
+
+          <form id="ingestForm" class="stack-form">
+            <div class="form-row">
+              <div>
+                <label for="ingTitle">Document / Source Name</label>
+                <input id="ingTitle" type="text" value="Disaster_Recovery_Playbook.md" required />
+              </div>
+              <div>
+                <label for="ingFormat">Data Format</label>
+                <select id="ingFormat">
+                  <option value="markdown">Text / Guide (Unstructured)</option>
+                  <option value="json">JSON Log (Semi-Structured)</option>
+                  <option value="csv">CSV Table (Structured)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="ingDept">Owning Department</label>
+                <select id="ingDept">
+                  <option value="ops">Operations (ops)</option>
+                  <option value="it">IT Support (it)</option>
+                  <option value="hr">Human Resources (hr)</option>
+                  <option value="finance">Finance (finance)</option>
+                  <option value="general">General (general)</option>
+                </select>
+              </div>
+              <div>
+                <label for="ingSensitivity">Who Can Read It? (Privacy Level)</label>
+                <select id="ingSensitivity">
+                  <option value="internal">Internal (Department staff)</option>
+                  <option value="public">Public (All employees)</option>
+                  <option value="confidential">Confidential (Cleared dept staff)</option>
+                  <option value="restricted">Restricted (Managers / Admins only)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="ingContent">File Content</label>
+              <textarea id="ingContent" rows="7" required># Failover &amp; Recovery Procedure
+If Acme Cloud experiences regional downtime affecting Snowflake DW, IT Department lead Samira Chen initiates DNS failover to secondary cluster within 15 minutes.
+# Finance &amp; SLA Credit Claim
+Operations Department submits SLA breach evidence to Jordan Patel in Finance Department within 5 business days.</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Process Through 14 Steps</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Step-by-Step Assembly Line Results</h2>
+          <p class="muted">Watch every stage from reading the raw file to making it safely searchable.</p>
+          <div id="pipelineTraceArea">
+            <div class="empty-state">Click "Process Through 14 Steps" on the left to see each stage execute.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 6 KNOWLEDGE LAYERS & RESEARCH -->
+    <section id="tab-layers" class="tab-panel">
+      <div class="tab-guide">
+        <div class="tab-guide-title">What this tab shows: Why one database is not enough — the 6 layers of company memory</div>
+        <p>Each layer answers a different question: <strong>Ontology</strong> sets the rules, <strong>Knowledge Graph</strong> maps real links, <strong>Vector Search</strong> finds exact quotes, <strong>LLM Wiki</strong> keeps short summaries, <strong>Context Graph</strong> tracks team habits, and <strong>Trust Graph</strong> proves who approved a fact.</p>
+        <div class="tab-guide-try"><strong>Try this:</strong> Click any colored circle in the graph below to see what it connects to—and switch users at the top to see restricted nodes disappear automatically.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Interactive Company Knowledge Graph</h2>
+            <p class="muted">Only shows people, systems, vendors, and incidents your current user is allowed to see.</p>
+          </div>
+          <div id="kgLegend" class="legend"></div>
+        </div>
+        <div class="grid-2-asym">
+          <div class="graph-canvas-wrap">
+            <svg id="kgSvg" viewBox="0 0 760 440"></svg>
+          </div>
+          <div id="kgInspector" class="kg-inspector">
+            <h3>Click Any Circle to Inspect</h3>
+            <p class="muted">Select a node on the left to see its category, privacy level, linked text snippet, and connections.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Rulebook: Ontology Graph</h3>
+          <p class="muted">Defines valid entity types and allowed connections so AI extraction stays clean.</p>
+          <div id="ontologyList" class="mini-list"></div>
+        </div>
+        <div class="card">
+          <h3>Short Summaries: LLM Wiki</h3>
+          <p class="muted">Pre-written cheat sheets so AI doesn't have to re-read huge manuals every time.</p>
+          <div id="wikiList" class="mini-list"></div>
+        </div>
+        <div class="card">
+          <h3>Habits &amp; Proof: Context + Trust Graphs</h3>
+          <p class="muted">Tracks what teams use together (Context) and who verified each document (Trust).</p>
+          <div id="trustContextList" class="mini-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Real-World Industry Systems Referenced on Your Board</h2>
+        <div class="grid-4">
+          <div class="research-card">
+            <span class="badge badge-blue">Glean Context Graph</span>
+            <h4>Tracks Activity + Permissions</h4>
+            <p>Connects company apps, who works with whom, and live usage patterns while strictly hiding files a user cannot open.</p>
+          </div>
+          <div class="research-card">
+            <span class="badge badge-green">RAGFlow</span>
+            <h4>Reads Messy Documents Properly</h4>
+            <p>Preserves tables and layouts inside PDFs instead of chopping them randomly, and highlights exact proof quotes.</p>
+          </div>
+          <div class="research-card">
+            <span class="badge badge-amber">OmniGraph</span>
+            <h4>Safe Graph Edits Like Git</h4>
+            <p>Lets AI agents propose updates on a separate branch before merging into official company truth, combining search + graph traversal.</p>
+          </div>
+          <div class="research-card">
+            <span class="badge badge-purple">TrustGraph</span>
+            <h4>Auditable Lineage (PROV-O)</h4>
+            <p>Uses open W3C rules to track exactly which document, page, and human approver backed every answer, exposed via MCP.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MCP INSPECTOR & AUDIT -->
+    <section id="tab-mcp" class="tab-panel">
+      <div class="tab-guide">
+        <div class="tab-guide-title">What this tab shows: How AI agents talk to tools using MCP (Model Context Protocol) + Security Logs</div>
+        <p><strong>MCP</strong> is like a universal USB-C plug for AI: instead of custom code for every database, AI agents call standardized tools (search docs, query graph, read SQL rows, run workflows). Every single call checks your permissions and writes an entry to the Audit Log.</p>
+        <div class="tab-guide-try"><strong>Try this:</strong> Pick <em>Knowledge MCP &rarr; get_document</em> with <code>{"sourceId": "doc_hr_comp"}</code> as an Employee (see it denied &amp; logged), then switch to <em>Super Admin</em> to view everyone's audit history.</div>
+      </div>
+
+      <div class="grid-2-asym">
+        <div class="card">
+          <h2>Test an MCP Tool Call Directly</h2>
+          <p class="muted">Choose one of the 4 MCP tool servers and send a live request as the currently selected user.</p>
+          <form id="mcpForm" class="stack-form">
+            <div class="form-row">
+              <div>
+                <label for="mcpServerSelect">MCP Server</label>
+                <select id="mcpServerSelect"></select>
+              </div>
+              <div>
+                <label for="mcpToolSelect">Tool Name</label>
+                <select id="mcpToolSelect"></select>
+              </div>
+            </div>
+            <div>
+              <label for="mcpArgsInput">Inputs (JSON)</label>
+              <textarea id="mcpArgsInput" rows="4">{ "query": "Acme Cloud SLA", "topK": 3 }</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Run Tool Call</button>
+          </form>
+          <pre id="mcpOutput" class="code-box">Pick a server and tool above, then click "Run Tool Call" to inspect the response...</pre>
+        </div>
+
+        <div class="card">
+          <h2>Security Audit Log (Who Tried to Access What)</h2>
+          <p class="muted">Shows allowed and blocked requests. Switch to <strong>Devon Brooks (Super Admin)</strong> to view logs across all users.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>User Role</th>
+                  <th>Tool Used</th>
+                  <th>Target</th>
+                  <th>Result</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SIMPLE GUIDE (RBAC, SEMANTIC CACHE & PM CONCEPTS) -->
+    <section id="tab-mentor" class="tab-panel">
+      <div class="tab-guide">
+        <div class="tab-guide-title">What this tab shows: Plain-English breakdown of RBAC, Semantic Caching, MCP, and Product Strategy</div>
+        <p>Use this cheat sheet whenever you want a quick reminder of how the security and cost-saving mechanisms work behind the scenes in this demo.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>How RBAC (Permission Security) Works Here</h2>
+          <ul class="mentor-list">
+            <li><strong>Step 1 — Identity Stamp:</strong> Every request carries the caller's profile (<code>role</code>, <code>allowedDepartments</code>, and <code>maxSensitivity</code> like <em>internal</em> vs. <em>restricted</em>).</li>
+            <li><strong>Step 2 — Pre-Retrieval Gate:</strong> Before the AI ever sees a document chunk, SQL row, or graph link, <code>canAccessResource()</code> checks 3 rules: (a) Is your role allowed in this department? (b) Is the file's privacy level within your clearance? (c) Are you on the file's allowed-roles list?</li>
+            <li><strong>Step 3 — PII Masking &amp; Audit:</strong> Non-HR/non-Admin users get personal emails/SSNs masked automatically, and every allowed or denied attempt is saved to <code>audit_logs</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>How Semantic Caching Works (Without Data Leaks!)</h2>
+          <ul class="mentor-list">
+            <li><strong>Step 1 — Turn Question Into a Vector:</strong> Your question is converted into a 96-number fingerprint (<code>embedText()</code>).</li>
+            <li><strong>Step 2 — Role-Scoped Lookup:</strong> The cache ONLY searches past answers saved under your exact <code>persona_id:role</code> key—so an Employee can <em>never</em> accidentally receive an HR Manager's cached salary answer!</li>
+            <li><strong>Step 3 — Meaning Match (&ge; 92%):</strong> Even if you rephrase slightly, if cosine similarity is &ge; 0.92, it returns the saved answer in ~6ms for <strong>$0 AI cost</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Why Product Managers Build This in Phases</h2>
+          <ul class="mentor-list">
+            <li><strong>Trust Before Fancy Features:</strong> If an AI leaks one salary sheet or invents one wrong policy, employees stop using it. That is why RBAC, citations, and audit logs come in Phase 1.</li>
+            <li><strong>Clean Data Before Graphs:</strong> Knowledge Graphs fail if entity names are messy. Clean parsing and entity resolution (Steps 3–8) make V2 graphs reliable.</li>
+            <li><strong>Track Unit Economics:</strong> Measure <em>Cost per Successful Answer</em>, <em>Citation Coverage</em>, and <em>Unauthorized Leaks = 0</em>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>6 Ways This Architecture Cuts AI Costs</h2>
+          <ul class="mentor-list">
+            <li><strong>1. Semantic Cache:</strong> Repeat questions cost $0.</li>
+            <li><strong>2. LLM Wiki Summaries:</strong> Read a 70-token cheat sheet instead of 1,500 tokens of raw PDFs.</li>
+            <li><strong>3. Metadata &amp; Role Filtering:</strong> Ignore irrelevant departments before searching.</li>
+            <li><strong>4. Smart Query Routing:</strong> Send numbers to SQL, multi-hop questions to the Graph, and FAQs to the Wiki.</li>
+            <li><strong>5. Top-3 Reranking:</strong> Send only the 3 sharpest paragraphs to the AI instead of 20 noisy ones.</li>
+            <li><strong>6. Small-Model Routing:</strong> Use cheap, fast models for routine lookups and save expensive models for complex synthesis.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

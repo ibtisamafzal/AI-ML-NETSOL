@@ -1,0 +1,15 @@
+Tasks:
+1. Attention is All you need (Read & Understand 2-3 Pages and Annotate)
+
+2. Why do we add non-linearity in neural networks? Prove non-linearity mathematically on paper. How removing non-linearity from a neural network makes it equivalent to a linear regression model.
+
+3. Watch Andrej Karpathy’s Video on Transformers & Building GPT - Built GPT from Scratch https://www.youtube.com/watch?v=kCc8FmEb1nY
+
+
+
+Others:
+Tokenization Algorithms
+Transformers
+Why we use one-hot encodings? if there is contexual embeddings available.
+Position Encodding
+Positional Embeddings can also be learned.
